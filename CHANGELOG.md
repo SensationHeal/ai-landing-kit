@@ -5,6 +5,7 @@
 ## 2026-12-08 · 仓库建立（未公开）
 
 ### 新增
+- 仓库定名 ai-landing-kit，许可证 MIT。
 - 提交前隐私扫描钩子放进仓库 `.githooks/`（随仓库走，clone 后 `git config core.hooksPath .githooks` 启用）。
 - 仓库骨架：README、LICENSE 占位、CHANGELOG、`tools/privacy_scan.sh` 隐私扫描。
 - **case-report v1.0.0**：来自内部 V4.1（2026-09 定版）的脱敏开源版。

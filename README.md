@@ -1,6 +1,4 @@
-# 中小企业 AI 落地 · 开源基座（暂名）
-
-> 仓库名、许可证、作者署名都还在待定（见项目内的待定项 G1–G3），本 README 是占位稿。
+# ai-landing-kit · 中小企业 AI 落地工具箱
 
 这里放的是我们在真实业务里跑过、打磨过的 AI 基座能力：每一个都是一个能直接装进 AI 助手（Claude Code、Codex 等）的 skill 或小工具。朋友和客户拿到这个地址，就能自己装、自己用，不用每次都来找我们。
 
@@ -28,4 +26,5 @@ This repository collects AI building blocks we have run and refined in real work
 
 ## 许可证 / License
 
-见 [LICENSE](LICENSE)（待定）。
+[MIT](LICENSE)：可以自由使用、修改、商用，保留版权声明即可。
+MIT licensed: free to use, modify and use commercially, as long as the copyright notice is kept.
