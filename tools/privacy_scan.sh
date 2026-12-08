@@ -55,9 +55,12 @@ while IFS= read -r f; do
 done <<< "$FILES"
 
 # 2) 私有词表（private wordlist）
+# 署名类文件（LICENSE 等）本来就要写作者名，列在 tools/privacy_allow_files.txt 里的文件跳过词表、照扫通用模式。
+ALLOW_FILES="$ROOT/tools/privacy_allow_files.txt"
 if [ -f "$WORDLIST" ]; then
   while IFS= read -r f; do
     [ -f "$f" ] || continue
+    if [ -f "$ALLOW_FILES" ] && grep -qxF -- "$f" "$ALLOW_FILES"; then continue; fi
     out=$(grep -nIF -f "$WORDLIST" "$f" 2>/dev/null | grep -v 'privacy-scan:allow' | head -3)
     # 不把命中的词打印出来，只报行号（do not echo the private word itself）
     [ -n "$out" ] && report "wordlist" "$f: 行/line $(echo "$out" | cut -d: -f1 | tr '\n' ' ')"
