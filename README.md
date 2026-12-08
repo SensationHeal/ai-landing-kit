@@ -8,7 +8,8 @@ This repository collects AI building blocks we have run and refined in real work
 
 | 能力 | 一句话 | 状态 |
 |---|---|---|
-| [case-report](skills/case-report/) | 个案逐字稿 → 三份报告 + 原文溯源审核 + PDF | v1.0.0（首个开源样板） |
+| [case-report](skills/case-report/) | 个案逐字稿 → 三份报告 + 原文溯源审核 + PDF | v1.0.0 |
+| [chalkboard](skills/chalkboard/) | 口播 → 粉笔动画板书竖屏视频（黑板报） | v1.0.0 |
 
 后续会一个一个加进来，每次更新记在 [CHANGELOG.md](CHANGELOG.md)。
 

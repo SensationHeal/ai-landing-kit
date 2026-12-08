@@ -1,0 +1,35 @@
+{
+  "series": "（系列名，配置.json 写「系列名」覆盖）",
+  "cred": "（一句头衔，配置.json 写「一句头衔」覆盖）",
+  "ep": "01",
+  "名": "转化甲·米框绿板",
+  "画风": "chalk",
+  "theme": {
+    "ledge": "#E2D8C3",
+    "sep": "#153C32",
+    "hud": {
+      "text": "#153C32",
+      "accent": "#B3512D"
+    }
+  },
+  "top": {
+    "fill": "#F6F1E6",
+    "title": "#153C32",
+    "kicker": "#3F6E5E"
+  },
+  "bottom": {
+    "fill": "#F6F1E6",
+    "cap": "#153C32",
+    "capBg": "#EBE3D2",
+    "ring": "#153C32",
+    "pulse": "#B3512D",
+    "name": "#153C32",
+    "cred": "#74634E",
+    "brand": "#3F6E5E"
+  },
+  "badge": {
+    "type": "episode",
+    "color": "#153C32",
+    "num": "#153C32"
+  }
+}

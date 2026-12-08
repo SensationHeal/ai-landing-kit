@@ -1,0 +1,42 @@
+{
+  "series": "（系列名，配置.json 写「系列名」覆盖）",
+  "cred": "（一句头衔，配置.json 写「一句头衔」覆盖）",
+  "ep": "01",
+  "名": "转化乙·墨夜金章",
+  "画风": "chalk",
+  "keyword": "冷战",
+  "theme": {
+    "bg": "#0E2A22",
+    "grain": "#0E2A22",
+    "band": "#0A1F19",
+    "ledge": "#061510",
+    "sep": "#D9B25C",
+    "col": {
+      "yellow": "#E2BF6C",
+      "dim": "#8FA89E"
+    },
+    "tip": "#F5ECD3",
+    "hud": {
+      "text": "#F6F1E6",
+      "accent": "#D9B25C"
+    }
+  },
+  "top": {
+    "card": "#F6F1E6",
+    "title": "#153C32",
+    "kicker": "#9A4423"
+  },
+  "bottom": {
+    "cap": "#F6F1E6",
+    "capBg": "#153C32",
+    "ring": "#D9B25C",
+    "name": "#F6F1E6",
+    "cred": "#DDC59F",
+    "brand": "#D9B25C"
+  },
+  "badge": {
+    "type": "keyword",
+    "fill": "#D9B25C",
+    "color": "#0E2A22"
+  }
+}

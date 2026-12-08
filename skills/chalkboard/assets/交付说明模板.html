@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{名}} · 交付说明</title>
+<style>
+  :root{--pine:#153C32;--paper:#F7F5EF;--ink:#1D2B27;--line:#D9D3C4;--yellow:#F6D873;--mute:#6B7A74}
+  *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 "PingFang SC","Source Han Sans SC",sans-serif}
+  header{background:var(--pine);color:var(--paper);padding:34px 20px 28px}
+  header .in,main{max-width:900px;margin:0 auto} header h1{margin:0 0 6px;font-size:28px;line-height:1.3} header p{margin:0;opacity:.85}
+  main{padding:8px 20px 60px} h2{font-size:21px;color:var(--pine);margin:38px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--pine)}
+  h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:10px}
+  .card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--pine);border-radius:10px;padding:14px 18px;margin:12px 0}
+  .card p{margin:6px 0} code{background:#ECE7DA;padding:1px 6px;border-radius:5px;font-size:.9em;word-break:break-all}
+  .tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;background:#fff;font-size:15.5px} th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--pine);color:var(--paper);font-weight:600;white-space:nowrap} td:first-child,td:nth-child(2){white-space:nowrap}
+  img{width:100%;border-radius:10px;box-shadow:0 4px 14px rgba(21,60,50,.18)}
+  ol.v{list-style:none;padding:0;margin:0} ol.v li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)} ol.v b{flex:0 0 62px;color:var(--pine)}
+  .note{color:var(--mute);font-size:15px} footer{margin-top:40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+</style></head>
+<body>
+<header><div class="in">
+  <h1>黑板报 · {{标题}}</h1>
+  <p>{{日期}} · {{一句话}} · 等你终看、自己发</p>
+</div></header>
+<main>
+
+<h2>一、成片在哪</h2>
+<div class="card">
+  <p><b>发这个：</b><code>{{成片}}</code></p>
+  <p>{{规格}}</p>
+  <p>想先在电脑上边播边看：同文件夹的 <code>{{网页}}</code>，双击就能播、能拖。</p>
+</div>
+{{理解}}
+
+<h2>二、每块板<small>从成片里抽的，每块是写完那一刻</small></h2>
+<p><img alt="每块板写完的样子" src="data:image/jpeg;base64,{{图}}"></p>
+<div class="tbl"><table>
+  <tr><th>块</th><th>时间</th><th>讲什么</th><th>板上的重点</th></tr>
+{{板表}}
+</table></div>
+
+<h2>三、验收<small>发出去的东西，逐条勾过</small></h2>
+<ol class="v">
+  <li><b>V1 ✓</b><span>{{V1}}</span></li>
+  <li><b>V2 ✓</b><span>音画同步：每块板的每一笔都对着字幕时间写。{{V2}}</span></li>
+  <li><b>V3 ✓</b><span>{{V3}}</span></li>
+  <li><b>V4 ✓</b><span>{{V4}}</span></li>
+  <li><b>V5 ✓</b><span>{{V5}}</span></li>
+  <li><b>V6 ✓</b><span>版面：{{V6}}</span></li>
+  <li><b>V7 ✓</b><span>板书都在画面中段（上 215、下 555 像素留给平台的标题和按钮）。</span></li>
+  <li><b>V8 ✓</b><span>没有点任何发布。存不存草稿、发哪个号，等你一句话；发布你自己点。</span></li>
+</ol>
+
+<h2>四、没验证的、要你知道的</h2>
+<div class="card">
+{{提醒}}
+</div>
+
+<h2>五、要你定的</h2>
+<div class="card">
+{{待定}}
+</div>
+
+<footer>
+  文件都在 <code>{{名}}/</code>：<code>场景.js</code>（板书内容）· <code>素材/字幕稿.txt</code>（校过的字幕）· <code>配置.json</code>（标题）· <code>发布/封面.png</code>。引擎和工具在「黑板报」skill 里。<br>
+  原片：<code>{{原片}}</code>（没动它）。
+</footer>
+</main></body></html>

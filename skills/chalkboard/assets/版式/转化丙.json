@@ -1,0 +1,37 @@
+{
+  "series": "（系列名，配置.json 写「系列名」覆盖）",
+  "cred": "（一句头衔，配置.json 写「一句头衔」覆盖）",
+  "ep": "01",
+  "名": "转化丙·暖纸墨框",
+  "画风": "paper",
+  "theme": {
+    "band": "#153C32",
+    "ledge": "#0E2A22",
+    "sep": "#EDB195",
+    "hud": {
+      "text": "#F6F1E6",
+      "accent": "#EDB195"
+    }
+  },
+  "top": {
+    "title": "#F6F1E6",
+    "kicker": "#EDB195"
+  },
+  "bottom": {
+    "cap": "#F6F1E6",
+    "capBg": "#1F4D40",
+    "ring": "#EDB195",
+    "name": "#F6F1E6",
+    "cred": "#EDB195",
+    "brand": "#9BB8AC"
+  },
+  "badge": {
+    "type": "series",
+    "color": "#EDB195",
+    "center": [
+      "一千组",
+      "夫妻"
+    ],
+    "centerColor": "#F6F1E6"
+  }
+}

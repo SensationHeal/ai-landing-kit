@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黑板报 · {{TITLE}}</title>
+<style>
+  :root{--pine:#153C32;--deep:#0B211C;--paper:#F7F5EF;--peach:#EDB195;--yellow:#F6D873}
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--deep);color:var(--paper);
+    font-family:"Source Han Sans SC","PingFang SC",sans-serif;overflow:hidden}
+  #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+  #stagebox{position:relative;height:calc(100% - 70px);aspect-ratio:9/16;max-width:100%;border-radius:14px;overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  svg#stage{display:block;width:100%;height:100%}
+  #cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,33,28,.35);cursor:pointer;border:0;width:100%}
+  #cover span{background:var(--yellow);color:#153C32;font-size:20px;font-weight:700;padding:14px 26px;border-radius:999px}
+  #bar{display:flex;align-items:center;gap:12px;width:min(560px,96vw);height:44px}
+  #bar button{background:var(--pine);color:var(--paper);border:1px solid rgba(237,177,149,.5);border-radius:999px;
+    height:38px;min-width:76px;font-size:15px;cursor:pointer}
+  #bar input{flex:1;accent-color:var(--yellow)} #tm{font-variant-numeric:tabular-nums;font-size:14px;opacity:.8;min-width:92px;text-align:right}
+  body.render #wrap{padding:0;display:block} body.render #stagebox{height:1920px;width:1080px;border-radius:0;box-shadow:none}
+  body.render #bar, body.render #cover{display:none}
+</style></head>
+<body>
+<div id="wrap">
+  <div id="stagebox">
+    <svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg>
+    <button id="cover"><span>▶ 点一下，开始讲</span></button>
+  </div>
+  <div id="bar">
+    <button id="pp">播放</button>
+    <input id="sk" type="range" min="0" max="100" step="0.01" value="0">
+    <span id="tm">0:00 / 0:00</span>
+  </div>
+</div>
+<audio id="aud" preload="auto" src="data:audio/mpeg;base64,AUDIO_B64"></audio>
+<script>/*ENGINE*/</script>
+<script>/*SCENE*/</script>
+<script>
+(function(){
+  const MEDIA=/*MEDIA*/;
+  const HS=location.hash.slice(1).split('&'), RENDER=HS.includes('render'); if(RENDER)document.body.classList.add('render');
+  const theme=(HS.find(x=>x.startsWith('theme='))||('theme='+(MEDIA.theme||'chalk'))).slice(6);
+  const aud=document.getElementById('aud'),pp=document.getElementById('pp'),sk=document.getElementById('sk'),tm=document.getElementById('tm'),cover=document.getElementById('cover');
+  const B=Banshu.mount(document.getElementById('stage'),window.SCENE,MEDIA,theme); window.__B=B;   /* 工具从 __B 读镜头表和时长 */
+  const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  sk.max=MEDIA.dur; let raf=0;
+  function ui(t){sk.value=t;tm.textContent=fmt(t)+' / '+fmt(MEDIA.dur);pp.textContent=aud.paused?'播放':'暂停'}
+  function loop(){B.render(aud.currentTime);ui(aud.currentTime);if(!aud.paused)raf=requestAnimationFrame(loop)}
+  function toggle(){cover.style.display='none';if(aud.paused)aud.play();else aud.pause()}
+  aud.addEventListener('play',()=>{cancelAnimationFrame(raf);loop()});
+  ['pause','seeked','ended'].forEach(ev=>aud.addEventListener(ev,()=>{B.render(aud.currentTime);ui(aud.currentTime)}));
+  pp.onclick=toggle;cover.onclick=toggle;
+  sk.oninput=()=>{aud.currentTime=+sk.value;B.render(+sk.value);ui(+sk.value)};
+  document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle()}
+    if(e.code==='ArrowRight')aud.currentTime=Math.min(MEDIA.dur,aud.currentTime+3);if(e.code==='ArrowLeft')aud.currentTime=Math.max(0,aud.currentTime-3)});
+  /* 字体到位后重新量一次字宽 */
+  Promise.all([document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),B.ready||Promise.resolve()]).then(()=>{B.measure();B.render(aud.currentTime||0);window.__ready=true});
+  window.__seek=t=>B.render(t); ui(0);
+})();
+</script>
+</body></html>
