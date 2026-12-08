@@ -23,7 +23,7 @@ This repository collects AI building blocks we have run and refined in real work
 ## 隐私与安全 / Privacy
 
 - 仓库里不包含任何真实个案、学员、客户信息，也不包含任何密钥。
-- 每次提交前都会跑 `tools/privacy_scan.sh` 做隐私扫描。
+- 每次提交前都会跑 `tools/privacy_scan.sh` 做隐私扫描。参与维护的人 clone 后先执行 `git config core.hooksPath .githooks`，提交时就会自动扫。
 - 发现疑似隐私泄露，请通过 Issue 告诉我们（不要在 Issue 里贴出敏感内容本身）。
 
 ## 许可证 / License
