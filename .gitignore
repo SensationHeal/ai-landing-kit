@@ -1,0 +1,13 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key
+*.pem
+# 任何真实个案材料都不许进仓库
+case-archive/
+*逐字稿*
+*文字底稿*
+*.pdf
